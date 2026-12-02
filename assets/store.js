@@ -139,7 +139,7 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
 
 function initScrub(){const sec=$('#scrub');if(!sec)return;const cv=$('#cv'),ctx=cv.getContext('2d'),N=95,FW=1280,FH=720;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const fr=new Array(N),src=i=>'media/seq/f'+String(i+1).padStart(3,'0')+'.webp';
+ const fr=new Array(N),src=i=>'media/g1/f'+String(i+1).padStart(3,'0')+'.webp';
  let cur=0,target=0,lastDrawn=-1,raf=0,run=true,cw=0,ch=0;
  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);cw=cv.width=Math.round(r.width*d);ch=cv.height=Math.round(r.height*d);lastDrawn=-1};
  const draw=im=>{ctx.fillStyle='#03150f';ctx.fillRect(0,0,cw,ch);if(innerWidth<860){const k=cw/(FW*.5),w=FW*k,h=FH*k;let x=cw/2-.69*w;x=Math.min(0,Math.max(cw-w,x));const y=(ch-h)/2-ch*.07;ctx.drawImage(im,x,y,w,h);const f=h*.24;let g=ctx.createLinearGradient(0,y,0,y+f);g.addColorStop(0,'rgba(3,21,15,1)');g.addColorStop(1,'rgba(3,21,15,0)');ctx.fillStyle=g;ctx.fillRect(0,y-1,cw,f+1);g=ctx.createLinearGradient(0,y+h-f,0,y+h);g.addColorStop(0,'rgba(3,21,15,0)');g.addColorStop(1,'rgba(3,21,15,1)');ctx.fillStyle=g;ctx.fillRect(0,y+h-f,cw,f+1)}else{const k=Math.max(cw/FW,ch/FH),w=FW*k,h=FH*k;ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h)}};
