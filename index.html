@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaaina Jewelss | Polki Jewellery, Chhatarpur</title>
+<meta name="description" content="Zaaina Jewelss: bridal and heirloom polki jewellery from Regency One, Chhatarpur, New Delhi. Luxury you can trust.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/store.css?v=13">
+</head>
+<body>
+<header class="nav" id="nav">
+ <div class="hrow">
+  <div class="hl">
+   <button class="burger icon" aria-label="Menu" id="burger"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+   <button class="icon srch" aria-label="Search" id="openSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+   <a href="#/appointment" class="bookl">Book appointment</a>
+  </div>
+  <a class="brand logo" href="#/" aria-label="Zaaina Jewelss home"><img class="lt" src="img/logo_w.png" alt="Zaaina Jewelss"><img class="dk" src="img/logo.png" alt="Zaaina Jewelss"></a>
+  <div class="hr">
+   <button class="icon" aria-label="Account" id="acctBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.6 3.5-5.5 7-5.5s6.4 1.9 7 5.5"/></svg></button>
+   <button class="icon" aria-label="Wishlist" id="wishBtn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="count" id="wishCount" hidden>0</span></button>
+   <button class="icon" aria-label="Shopping bag" id="openBag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="bagCount" hidden>0</span></button>
+  </div>
+ </div>
+ <nav class="menu" aria-label="Primary">
+  <a href="#/shop">The collection</a><a href="#/shop/necklaces">Necklace sets</a><a href="#/shop/chokers">Chokers</a><a href="#/shop/earrings">Earrings</a><a href="#/shop/rings">Rings</a><a href="#/appointment">Appointment</a><a href="#/page/about">Our story</a>
+ </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+ <div class="wrap fgrid2">
+  <div><div class="brand logo"><img src="img/logo_w.png" alt="Zaaina Jewelss" style="height:64px"></div>
+   <p style="margin-top:20px;line-height:1.7;max-width:340px;color:var(--muted)">Luxury you can trust. Be the first to see new collections.</p>
+   <form class="news" id="news"><input type="email" placeholder="Your email" aria-label="Email" required><button>Join</button></form></div>
+  <div><h5>Shop</h5><ul><li><a href="#/shop/necklaces">Necklace sets</a></li><li><a href="#/shop/chokers">Chokers</a></li><li><a href="#/shop/earrings">Earrings</a></li><li><a href="#/shop/rings">Rings</a></li><li><a href="#/shop/bracelets">Bracelets &amp; pendants</a></li></ul></div>
+  <div><h5>Studio</h5><ul><li><a href="#/appointment">Book appointment</a></li><li><a href="#/page/about">Our story</a></li><li><a href="#/account">My account</a></li><li><a href="#/track">Track order</a></li><li><a href="app/" target="_blank" rel="noopener">Get the app</a></li><li><a href="https://www.instagram.com/zaainajewelss/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h5>Help</h5><ul><li><a href="#/page/shipping">Shipping</a></li><li><a href="#/page/returns">Returns &amp; exchanges</a></li><li><a href="#/page/size-guide">Size guide</a></li><li><a href="#/page/contact">Contact</a></li><li><a href="tel:+919811028155">+91 98110 28155</a></li></ul></div>
+ </div>
+ <div class="wrap legal"><span>© Zaaina Jewelss</span><span>Concept website by Kavimir · not the official site · demo prices · photos from @zaainajewelss</span></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" aria-label="Shopping bag" aria-hidden="true">
+ <div class="dh"><h3>Your bag</h3><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="items" id="bagItems"></div>
+ <div class="df" id="bagFoot"></div>
+</aside>
+<div class="search" id="search" aria-hidden="true"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center"><span class="caps gold">Search the collection</span><button class="x" id="closeSearch" aria-label="Close search">×</button></div>
+ <input id="q" placeholder="Polki, emerald, choker…" aria-label="Search"><div class="sres" id="sres"></div></div></div>
+<div class="mdl" id="mdl" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<a class="fab" href="https://wa.me/919811028155?text=Hi%20Zaaina%20Jewelss%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="WhatsApp Zaaina Jewelss"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<nav class="mbar" aria-label="Quick actions"><a href="tel:+919811028155">Call</a><a href="#" id="mbBag">Bag</a><a href="#/appointment">Book</a></nav>
+<script src="assets/data.js?v=13"></script>
+<script src="assets/store.js?v=13"></script>
+<script>
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();const em=e.target.querySelector('input').value.trim();const n=HT.read(HT.K.news,[]);n.unshift({email:em,t:Date.now()});HT.write(HT.K.news,n);e.target.reset();toast('Thank you. You are on the list.')});
+</script>
+</body></html>

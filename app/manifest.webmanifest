@@ -1,0 +1,16 @@
+{
+  "name": "Zaaina Jewelss",
+  "short_name": "Zaaina",
+  "description": "Polki and heirloom jewellery. Shop, watch looks, book an appointment and track orders.",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06201a",
+  "theme_color": "#06201a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

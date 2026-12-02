@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaaina Jewelss | Website, App and Admin Panel</title>
+<meta name="description" content="A complete digital home for Zaaina Jewelss: an online shop, a customer app and an admin panel, all connected. A concept by Kavimir.">
+<meta property="og:title" content="Zaaina Jewelss: website, app and admin panel">
+<meta property="og:description" content="Shop, app and admin dashboard for Zaaina Jewelss, all connected. Tap to explore.">
+<meta property="og:image" content="https://kavimirweb-blip.github.io/zaaina-jewelss/hub/og.jpg">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06201a">
+<link rel="icon" href="../img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--w950:#06201a;--w900:#0a2c23;--w800:#000000;--w700:#14503f;--gold:#a8864a;--goldl:#e6d3a3;--ivory:#faf6ee;--oat:#f2eadc;--ink:#0a2c23;--muted:#74685c;--line:#e8dfce;--ser:'Cormorant Garamond','Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--e:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+.caps{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;border:1px solid var(--ink);transition:.3s var(--e)}
+.btn.dark{background:var(--w800);border-color:var(--w800);color:#fff}.btn.dark:hover{background:var(--w950)}
+.btn.gh:hover{background:var(--ink);color:#fff}
+.btn.lt{color:#fff;border-color:rgba(255,255,255,.7)}.btn.lt:hover{background:#fff;color:var(--w900)}
+
+header{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+header .in{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:44px;height:44px;border-radius:50%}
+.brand b{font-family:var(--ser);font-weight:400;font-size:27px;line-height:1;display:block}.brand b em{color:var(--goldl)}
+.brand small{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--goldl);display:block;margin-top:5px}
+header .jump{display:flex;gap:26px;font-size:11px;letter-spacing:.22em;text-transform:uppercase}header .jump a{opacity:.85}header .jump a:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(100% 90% at 70% 10%,#2a2a2a,var(--w950) 72%);color:#fff;padding:170px 0 110px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.hero h1{font-family:var(--ser);font-weight:300;font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:.005em;margin:18px 0 24px}.hero h1 em{color:var(--goldl);font-style:italic}
+.hero p.lead{color:#d9d2c3;max-width:520px;line-height:1.8;font-size:17px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trio{position:relative;height:430px}
+.trio img{position:absolute;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.trio .a{left:0;top:40px;width:78%;border-radius:6px;border:1px solid rgba(255,255,255,.12)}
+.trio .b{right:0;bottom:-10px;width:34%;border-radius:6px}
+.trio .c{right:6%;top:0;width:44%;border-radius:6px;border:1px solid rgba(255,255,255,.12);opacity:.96}
+
+/* surfaces */
+.surf{padding:110px 0 30px}
+.surf .head{text-align:center;margin-bottom:70px}
+.surf .head h2,.how h2,.notes h2{font-family:var(--ser);font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.04;margin-top:14px}.surf .head h2 em,.how h2 em{color:var(--w700)}
+.row{display:grid;grid-template-columns:1.15fr 1fr;gap:70px;align-items:center;padding:60px 0;border-top:1px solid var(--line)}
+.row:nth-child(even){grid-template-columns:1fr 1.15fr}.row:nth-child(even) .pic{order:2}
+.pic{position:relative}
+.frame{background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.45);border-radius:8px;overflow:hidden}
+.frame .bar{display:flex;gap:6px;padding:11px 14px;background:#f2eadc;border-bottom:1px solid var(--line)}.frame .bar i{width:9px;height:9px;border-radius:50%;background:#d9d2c3}
+.frame img{width:100%}
+.phone{width:min(340px,80%);margin:0 auto;background:#0b0b0c;padding:9px;border-radius:44px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}.phone img{border-radius:36px;width:100%}
+.txt .n{font-family:var(--ser);font-style:italic;color:var(--gold);font-size:28px}
+.txt h3{font-family:var(--ser);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.02;margin:6px 0 16px}
+.txt p{color:var(--muted);line-height:1.8;max-width:480px}
+.txt ul{list-style:none;margin:22px 0 30px;display:grid;gap:11px}.txt li{display:flex;gap:14px;align-items:baseline;font-size:15.5px}.txt li::before{content:"";flex:none;width:18px;height:1px;background:var(--gold);transform:translateY(-4px)}
+.txt .acts{display:flex;gap:12px;flex-wrap:wrap}
+.txt .small{font-size:12.5px;margin-top:16px;color:var(--muted)}
+.tbd{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6b4f1d;background:#f1e5c6;padding:2px 6px;white-space:nowrap}
+
+/* how */
+.how{background:var(--oat);padding:100px 0;margin-top:50px}
+.how .head{text-align:center;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.step{padding:0 34px;text-align:center;position:relative}
+.step::after{content:"";position:absolute;top:34px;right:-6%;width:12%;height:1px;background:var(--gold)}.step:last-child::after{display:none}
+.step .o{width:68px;height:68px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 22px;font-family:var(--ser);font-size:30px;color:var(--w700);background:var(--ivory)}
+.step h4{font-family:var(--ser);font-weight:400;font-size:26px;margin-bottom:8px}.step p{color:var(--muted);font-size:15px;line-height:1.7;max-width:300px;margin:0 auto}
+.tip{margin:56px auto 0;max-width:720px;text-align:center;border:1px solid var(--line);background:#fff;padding:24px 28px;font-size:15px;line-height:1.7;color:#555}
+.tip b{font-weight:500;color:var(--ink)}
+
+/* notes + footer */
+.notes{padding:90px 0 60px}
+.notes .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px}
+.notes h5{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;color:var(--gold);margin-bottom:12px}.notes p{color:var(--muted);line-height:1.8;font-size:15px}
+footer{background:var(--w950);color:#b9ad98;padding:46px 0;font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer b{font-family:var(--ser);font-weight:400;font-size:24px;color:#fff}footer b em{color:var(--goldl)}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:960px){
+ header .jump{display:none}.hero{padding:130px 0 70px}.hero .grid{grid-template-columns:1fr;gap:50px}.trio{height:300px;max-width:560px}
+ .row,.row:nth-child(even){grid-template-columns:1fr;gap:34px;padding:44px 0}.row:nth-child(even) .pic{order:0}
+ .steps{grid-template-columns:1fr;gap:44px}.step::after{display:none}.notes .cols{grid-template-columns:1fr}.surf{padding-top:80px}
+}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.btn{padding:15px 22px}.hero .cta{flex-direction:column}.hero .cta .btn{width:100%}.brand b{font-size:23px}.trio{height:230px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><div class="wrap in"><div class="brand"><img src="../img/mono.png" alt=""><span><b>ZAAINA <em>JEWELSS</em></b><small>POLKI JEWELLERY</small></span></div><nav class="jump"><a href="#website">Website</a><a href="#app">App</a><a href="#admin">Admin</a><a href="#how">How it connects</a></nav></div></header>
+
+<section class="hero">
+ <div class="wrap grid">
+  <div>
+   <p class="caps" style="color:var(--goldl)">A complete digital home</p>
+   <h1>Your shop, your app and your dashboard, <em>in one place</em></h1>
+   <p class="lead">An online boutique for customers, an app they can keep on their phone, and a private admin panel where you run the business. All three share the same catalogue, orders and customers.</p>
+   <div class="cta"><a class="btn dark" href="../" style="background:#fff;color:var(--w800);border-color:#fff">Open the website</a><a class="btn lt" href="../app/?skip=1">Open the app</a><a class="btn lt" href="../admin/?demo=1">Open admin panel</a></div>
+  </div>
+  <div class="trio" aria-hidden="true"><img class="a" src="site.jpg" alt=""><img class="c" src="admin.jpg" alt=""><img class="b" src="app.jpg" alt=""></div>
+ </div>
+</section>
+
+<section class="surf">
+ <div class="wrap">
+  <div class="head rv"><p class="caps gold">Three surfaces</p><h2>One brand, <em>everywhere your customer is</em></h2></div>
+
+  <div class="row" id="website">
+   <div class="pic rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="site.jpg" alt="Zaaina Jewelss website" loading="lazy"></div></div>
+   <div class="txt rv"><span class="n">i.</span><h3>The website</h3><p>A full online boutique built around the pieces: a scroll film that assembles a necklace, collections, appointments and a complete checkout.</p>
+    <ul><li>Collection, product, bag and a complete checkout</li><li>Prices set against nearby heritage jewellers <span class="tbd">to confirm</span></li><li>Made-to-order timelines and a 50% advance option</li><li>Order tracking, wishlist, sign-in and appointment booking</li></ul>
+    <div class="acts"><a class="btn dark" href="../">Open the website</a></div></div>
+  </div>
+
+  <div class="row" id="app">
+   <div class="pic rv"><div class="phone"><img src="app.jpg" alt="Zaaina Jewelss app" loading="lazy"></div></div>
+   <div class="txt rv"><span class="n">ii.</span><h3>The app</h3><p>An installable app for your best customers. Open it on a phone and add it to the home screen.</p>
+    <ul><li>Stories, a campaign film and a shoppable video feed</li><li>Shop by occasion, size guide and back-in-stock alerts</li><li>Saved ring and wrist sizes for made-to-order pieces</li><li>Appointment booking and order tracking</li></ul>
+    <div class="acts"><a class="btn dark" href="../app/?skip=1">Open the app</a></div><p class="small">Best on a phone. On a computer it opens inside a phone frame.</p></div>
+  </div>
+
+  <div class="row" id="admin">
+   <div class="pic rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="admin.jpg" alt="Zaaina Jewelss admin panel" loading="lazy"></div></div>
+   <div class="txt rv"><span class="n">iii.</span><h3>The admin panel</h3><p>Where the studio runs the business: orders, stock, customers and appointments in one private place.</p>
+    <ul><li>Sales dashboard with orders, revenue and top pieces</li><li>Move each order through its stages and message the customer on WhatsApp</li><li>Edit products, prices and stock by size</li><li>Customers, discount codes, analytics and settings</li></ul>
+    <div class="acts"><a class="btn dark" href="../admin/?demo=1">Open admin panel</a></div><p class="small">Opens already signed in (demo login: admin@zaainajewelss.demo / demo123). The orders you see are sample data.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <div class="wrap">
+  <div class="head rv"><p class="caps gold">How it connects</p><h2>An order placed anywhere <em>appears everywhere</em></h2></div>
+  <div class="steps">
+   <div class="step rv"><div class="o">1</div><h4>A customer orders</h4><p>On the website or in the app. They pick a size, pay in full or reserve a made-to-order piece with an advance.</p></div>
+   <div class="step rv"><div class="o">2</div><h4>You see it instantly</h4><p>The order lands in the admin panel with a live alert, the customer details and the payment status.</p></div>
+   <div class="step rv"><div class="o">3</div><h4>You update it</h4><p>Move it to confirmed, in production or shipped. The customer sees the new stage in their tracking.</p></div>
+  </div>
+  <div class="tip rv"><b>Try it yourself:</b> place a test order on the website or in the app (no real payment is taken), then open the admin panel in another tab. Your order is at the top of the list.</div>
+ </div>
+</section>
+
+<section class="notes">
+ <div class="wrap"><h2 class="rv">Good to know</h2>
+  <div class="cols rv"><div><h5>Demo data</h5><p>Products, prices and the sample orders in the admin are demo values so you can see how everything works. Nothing here is Zaaina Jewelss's real data.</p></div><div><h5>Your own photos</h5><p>Every image comes from the Zaaina Jewelss Instagram, enlarged for sharpness. We would swap in your final shoots.</p></div><div><h5>Next steps</h5><p>Your own domain, a real payment gateway, your real prices and policies, and a store-listed app if you want one.</p></div></div>
+ </div>
+</section>
+
+<footer><div class="wrap in"><b>ZAAINA <em>JEWELSS</em></b><span>A concept by Kavimir · not the official Zaaina Jewelss site</span></div></footer>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),3000);
+</script>
+</body></html>
