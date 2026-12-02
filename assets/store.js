@@ -103,7 +103,6 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
  const roman=n=>['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv'][n]||n+1;
  const CT=[['necklaces','Necklace <em>sets</em>','rani'],['chokers','<em>Chokers</em>','m_95'],['earrings','<em>Earrings</em>','peacock'],['rings','<em>Rings</em>','emerald_ring'],['bracelets','Bracelets &amp; <em>pendants</em>','kada']];
  app.innerHTML=`<section class="scrub" id="scrub" aria-label="A necklace assembles itself"><div class="stage">
-  <div class="bgword" aria-hidden="true">ZAAINA</div><div class="glow"></div>
   <div class="txt">
    <div class="beat on" data-b="0"><p class="kick">Zaaina Jewelss · Polki jewellery</p><h1>Luxury you <em>can trust</em></h1><p class="sub">Bridal and heirloom collections from Regency One, Chhatarpur. Scroll, and watch one piece come together.</p></div>
    <div class="beat" data-b="1"><p class="kick">i. Emerald</p><h2>Two strands of <em>emerald</em></h2><p class="sub">Green beads, strung by hand and brought down to rest on velvet.</p></div>
@@ -111,8 +110,7 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
    <div class="beat" data-b="3"><p class="kick">iii. Polki</p><h2>Uncut diamonds, <em>set the old way</em></h2><p class="sub">Polki catches the light differently. It is why it has been worn for centuries.</p></div>
    <div class="beat" data-b="4"><p class="kick">iv. Pearl</p><h2>Made to be <em>inherited</em></h2><p class="sub">Pearl drops fall into place, and the piece is complete.</p><div class="cta"><a class="btn lt" href="#/shop">Explore the collection</a><a class="btn lt" href="#/appointment">Book a private viewing</a></div></div>
   </div>
-  <div class="archw" id="archw"><i class="archline b"></i><i class="archline"></i><div class="arch"><canvas id="cv" width="720" height="960" aria-label="A polki necklace assembling on a pink velvet bust"></canvas></div>
-   <div class="tags"><span class="tag2" style="top:30%;left:100%;margin-left:34px" data-t="1">Emerald beads</span><span class="tag2" style="top:50%;left:100%;margin-left:34px" data-t="2">Antique gold frame</span><span class="tag2" style="top:62%;left:100%;margin-left:34px" data-t="3">Polki and ruby</span><span class="tag2" style="top:78%;left:100%;margin-left:34px" data-t="4">Pearl drops</span></div></div>
+  <canvas id="cv" class="scv" aria-label="A polki necklace assembling on an emerald velvet bust"></canvas><div class="shade"></div>
   <div class="steps" id="steps"><span>Emerald</span><span>Gold</span><span>Polki</span><span>Pearl</span></div>
   <div class="scrollcue" id="cue">Scroll<i></i></div>
  </div></section>
@@ -139,27 +137,28 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
  <section class="igsec"><div class="stitle" style="margin:80px 0 30px"><p class="caps gold">Follow along</p><h2><a href="https://www.instagram.com/zaainajewelss/" target="_blank" rel="noopener">@zaainajewelss</a></h2></div><div class="igrow">${['m_green','m_haar','m_95','e8','e5','e88'].map(k=>`<a href="https://www.instagram.com/zaainajewelss/" target="_blank" rel="noopener" aria-label="Instagram"><img src="${im(k)}" alt="" loading="lazy"></a>`).join('')}</div></section>`;
  bindAppt();initScrub();vids()}
 
-function initScrub(){const sec=$('#scrub');if(!sec)return;const cv=$('#cv'),ctx=cv.getContext('2d'),N=95,fr=new Array(N);
+function initScrub(){const sec=$('#scrub');if(!sec)return;const cv=$('#cv'),ctx=cv.getContext('2d'),N=95,FW=1280,FH=720;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const src=i=>'media/seq/f'+String(i+1).padStart(3,'0')+'.webp';
- let loaded=0;const load=i=>{if(fr[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===0||i===cur)paint(cur)};im.src=src(i);fr[i]=im};
- load(0);for(let i=1;i<N;i+=1)setTimeout(()=>load(i),i*18);
- let cur=0,target=0,lastDrawn=-1,raf=0,run=true;
- const paint=f=>{let k=Math.round(f);k=Math.max(0,Math.min(N-1,k));let j=k;while(j>0&&!(fr[j]&&fr[j].complete&&fr[j].naturalWidth))j--;const im=fr[j];if(im&&im.complete&&im.naturalWidth&&j!==lastDrawn){ctx.drawImage(im,0,0,cv.width,cv.height);lastDrawn=j}};
- const beats=[...sec.querySelectorAll('.beat')],tags=[...sec.querySelectorAll('.tag2')],steps=[...sec.querySelectorAll('#steps span')],aw=$('#archw'),cue=$('#cue');
+ const fr=new Array(N),src=i=>'media/seq/f'+String(i+1).padStart(3,'0')+'.webp';
+ let cur=0,target=0,lastDrawn=-1,raf=0,run=true,cw=0,ch=0;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);cw=cv.width=Math.round(r.width*d);ch=cv.height=Math.round(r.height*d);lastDrawn=-1};
+ const draw=im=>{ctx.fillStyle='#03150f';ctx.fillRect(0,0,cw,ch);if(innerWidth<860){const k=cw/(FW*.5),w=FW*k,h=FH*k;let x=cw/2-.69*w;x=Math.min(0,Math.max(cw-w,x));const y=(ch-h)/2-ch*.07;ctx.drawImage(im,x,y,w,h);const f=h*.24;let g=ctx.createLinearGradient(0,y,0,y+f);g.addColorStop(0,'rgba(3,21,15,1)');g.addColorStop(1,'rgba(3,21,15,0)');ctx.fillStyle=g;ctx.fillRect(0,y-1,cw,f+1);g=ctx.createLinearGradient(0,y+h-f,0,y+h);g.addColorStop(0,'rgba(3,21,15,0)');g.addColorStop(1,'rgba(3,21,15,1)');ctx.fillStyle=g;ctx.fillRect(0,y+h-f,cw,f+1)}else{const k=Math.max(cw/FW,ch/FH),w=FW*k,h=FH*k;ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h)}};
+ const load=i=>{if(fr[i])return;const im=new Image();im.decoding='async';im.onload=()=>{if(i===0||Math.abs(i-Math.round(cur*(N-1)))<2)lastDrawn=-1};im.src=src(i);fr[i]=im};
+ load(0);for(let i=1;i<N;i++)setTimeout(()=>load(i),i*16);
+ const paint=f=>{let k=Math.max(0,Math.min(N-1,Math.round(f)));let j=k;while(j>0&&!(fr[j]&&fr[j].complete&&fr[j].naturalWidth))j--;const im=fr[j];if(im&&im.complete&&im.naturalWidth&&j!==lastDrawn){draw(im);lastDrawn=j}};
+ size();addEventListener('resize',size);
+ const beats=[...sec.querySelectorAll('.beat')],steps=[...sec.querySelectorAll('#steps span')],cue=$('#cue');
  const T=[0,.11,.36,.6,.82];let lastB=-1;
- const setB=p=>{let b=0;for(let i=0;i<T.length;i++)if(p>=T[i])b=i;if(b===lastB)return;lastB=b;beats.forEach((e,i)=>e.classList.toggle('on',i===b));tags.forEach(e=>e.classList.toggle('on',+e.dataset.t===b));steps.forEach((e,i)=>e.classList.toggle('on',i+1<=b))};
- const tick=()=>{if(!run)return;const r=sec.getBoundingClientRect(),h=sec.offsetHeight-innerHeight;let p=h>0?Math.max(0,Math.min(1,-r.top/h)):1;if(still)p=1;target=p;cur+=(target-cur)*(still?1:.14);if(Math.abs(target-cur)<.0004)cur=target;
-  const fp=Math.max(0,Math.min(1,cur/.86));paint(fp*(N-1));setB(cur);
-  const e=cur,sx=innerWidth<860?0:1;aw.style.setProperty('--as',(.9+.14*Math.min(1,e*1.15)).toFixed(3));aw.style.setProperty('--ar',((-1.8+1.8*Math.min(1,e*1.6))).toFixed(2)+'deg');aw.style.setProperty('--ay',((.5-e)*40).toFixed(1)+'px');aw.style.setProperty('--ax',(sx*(Math.sin(e*Math.PI)*-1.6)).toFixed(2)+'vw');
-  aw.style.setProperty('--lx',(Math.sin(e*6.283)*8).toFixed(1)+'px');aw.style.setProperty('--ly',(Math.cos(e*6.283)*-6).toFixed(1)+'px');
-  steps.forEach((s,i)=>{const a=T[i+1],b=i+2<T.length?T[i+2]:1;s.style.setProperty('--fill',Math.max(0,Math.min(1,(e-a)/(b-a))).toFixed(3))});
-  if(cue)cue.style.opacity=e>.03?0:1;
+ const setB=p=>{let b=0;for(let i=0;i<T.length;i++)if(p>=T[i])b=i;if(b===lastB)return;lastB=b;beats.forEach((e,i)=>e.classList.toggle('on',i===b));steps.forEach((e,i)=>e.classList.toggle('on',i+1<=b))};
+ const tick=()=>{if(!run)return;const r=sec.getBoundingClientRect(),h=sec.offsetHeight-innerHeight;let p=h>0?Math.max(0,Math.min(1,-r.top/h)):1;if(still)p=1;target=p;cur+=(target-cur)*(still?1:.16);if(Math.abs(target-cur)<.0004)cur=target;
+  paint(Math.max(0,Math.min(1,cur/.86))*(N-1));setB(cur);
+  steps.forEach((s,i)=>{const a=T[i+1],b=i+2<T.length?T[i+2]:1;s.style.setProperty('--fill',Math.max(0,Math.min(1,(cur-a)/(b-a))).toFixed(3))});
+  if(cue)cue.style.opacity=cur>.03?0:1;
   raf=requestAnimationFrame(tick)};
- if(still){sec.classList.add('static');paint(N-1);beats.forEach((e,i)=>e.classList.toggle('on',i===4));const l=new Image();l.onload=()=>ctx.drawImage(l,0,0,cv.width,cv.height);l.src=src(N-1);return}
+ if(still){sec.classList.add('static');const l=new Image();l.onload=()=>draw(l);l.src=src(N-1);beats.forEach((e,i)=>e.classList.toggle('on',i===4));return}
  raf=requestAnimationFrame(tick);
  {const pp=new URLSearchParams(location.search).get('p');if(pp)setTimeout(()=>{cur=target=+pp;window.scrollTo(0,(sec.offsetHeight-innerHeight)*+pp)},60)}
- window.__scrubOff=()=>{run=false;cancelAnimationFrame(raf)}}
+ window.__scrubOff=()=>{run=false;cancelAnimationFrame(raf);removeEventListener('resize',size)}}
 
 function vids(){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});$$('video[data-autoplay]').forEach(v=>vio.observe(v));
  const hv=$('#heroVid');if(hv){if(innerWidth<760){hv.poster='media/hero_m.jpg';hv.src='media/hero_m.mp4';hv.previousElementSibling.src='media/hero_m.jpg'}if(still)hv.pause()}
