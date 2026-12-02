@@ -102,18 +102,7 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
  const L=livP(),min=c=>Math.min(...L.filter(p=>p.cat===c).map(p=>p.price));
  const roman=n=>['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv'][n]||n+1;
  const CT=[['necklaces','Necklace <em>sets</em>','rani'],['chokers','<em>Chokers</em>','m_95'],['earrings','<em>Earrings</em>','peacock'],['rings','<em>Rings</em>','emerald_ring'],['bracelets','Bracelets &amp; <em>pendants</em>','kada']];
- app.innerHTML=`<section class="scrub" id="scrub" aria-label="A necklace assembles itself"><div class="stage">
-  <div class="txt">
-   <div class="beat on" data-b="0"><p class="kick">Zaaina Jewelss · Polki jewellery</p><h1>Luxury you <em>can trust</em></h1><p class="sub">Bridal and heirloom collections from Regency One, Chhatarpur. Scroll, and watch one piece come together.</p></div>
-   <div class="beat" data-b="1"><p class="kick">i. Emerald</p><h2>Two strands of <em>emerald</em></h2><p class="sub">Green beads, strung by hand and brought down to rest on velvet.</p></div>
-   <div class="beat" data-b="2"><p class="kick">ii. Antique gold</p><h2>A frame of <em>antique gold</em></h2><p class="sub">The pendant glides into place, set with ruby, sapphire and polki.</p></div>
-   <div class="beat" data-b="3"><p class="kick">iii. Polki</p><h2>Uncut diamonds, <em>set the old way</em></h2><p class="sub">Polki catches the light differently. It is why it has been worn for centuries.</p></div>
-   <div class="beat" data-b="4"><p class="kick">iv. Pearl</p><h2>Made to be <em>inherited</em></h2><p class="sub">Pearl drops fall into place, and the piece is complete.</p><div class="cta"><a class="btn lt" href="#/shop">Explore the collection</a><a class="btn lt" href="#/appointment">Book a private viewing</a></div></div>
-  </div>
-  <canvas id="cv" class="scv" aria-label="A polki necklace assembling on an emerald velvet bust"></canvas><div class="shade"></div>
-  <div class="steps" id="steps"><span>Emerald</span><span>Gold</span><span>Polki</span><span>Pearl</span></div>
-  <div class="scrollcue" id="cue">Scroll<i></i></div>
- </div></section>
+ app.innerHTML=`<section class="hero2" aria-label="Zaaina Jewelss"><div class="h2t"><p class="kick">Zaaina Jewelss · Polki jewellery</p><h1>Luxury you <em>can trust</em></h1><p class="sub">Bridal and heirloom collections from Regency One, Chhatarpur. Polki, kundan and emerald, crafted by hand.</p><div class="cta"><a class="btn lt" href="#/shop">Explore the collection</a><a class="btn lt" href="#/appointment">Book a private viewing</a></div></div><div class="h2i"><img src="${im('e75')}" alt="Polki necklace worn by a model"></div></section>
 
  <section class="statement"><div class="wrap"><div class="orn">✦</div><p class="caps gold">The house</p><h2>Jewels that celebrate <em>heritage, royalty</em> and the grandeur of every occasion.</h2><p>Bridal and heirloom polki, crafted by hand and designed to be worn, then passed down.</p><a class="link" href="#/page/about">Read our story</a></div></section>
 
@@ -122,9 +111,7 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
  <section class="lookbook"><div class="wrap lbh"><div><p class="caps gold">The pieces</p><h2>Fourteen <em>jewels</em></h2></div><a class="link" href="#/shop">View all</a></div>
   <div class="lbrail" id="lbrail">${L.map((p,i)=>`<a class="lbi" href="#/product/${p.slug}"><div class="im"><img src="${im(p.a)}" alt="${esc(p.name)}" loading="lazy"><i class="glint"></i></div><div class="meta"><span class="n">${roman(i)}.</span><b>${esc(p.name)}</b><span class="pr">${money(p.price)}</span></div><p>${esc(p.colour)}</p></a>`).join('')}</div></section>
 
- <section class="band" aria-label="Polki film"><img class="poster" src="media/spark.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="media/spark.jpg" src="media/spark.mp4"></video><div class="txt"><p class="caps">Mint polki ring · ${money(byId(11).price)}</p><h2>Polki is made to <em>catch the light</em></h2><a class="btn lt" href="#/product/mint-polki-ring">View the ring</a></div></section>
-
- <section class="polki"><div class="wrap grid2"><div class="arc"><img id="plimg" class="pimg" src="media/polki.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="media/polki.jpg" src="media/polki.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div><p class="caps gold">The art of polki</p><h2>Crafted by hand, <em>made with heart</em></h2><p>Polki is uncut diamond, set in gold the way jewellers have done it for generations. Each stone is placed by hand, so no two pieces are exactly alike.</p><p>Zaaina designs heritage-inspired pieces with a modern line, for brides, for gifting and for the woman who simply loves fine jewellery.</p><div class="facts"><div><b>Polki</b><span>Uncut diamond, set by hand</span></div><div><b>Kundan</b><span>Gold-foil setting, in the old way</span></div><div><b>Meena</b><span>Enamel colour, finished by hand <span class="tbd">to confirm</span></span></div></div></div></div></section>
+  <section class="polki"><div class="wrap grid2"><div class="arc"><img class="pimg" src="${im('e100')}" alt="" loading="lazy"></div><div><p class="caps gold">The art of polki</p><h2>Crafted by hand, <em>made with heart</em></h2><p>Polki is uncut diamond, set in gold the way jewellers have done it for generations. Each stone is placed by hand, so no two pieces are exactly alike.</p><p>Zaaina designs heritage-inspired pieces with a modern line, for brides, for gifting and for the woman who simply loves fine jewellery.</p><div class="facts"><div><b>Polki</b><span>Uncut diamond, set by hand</span></div><div><b>Kundan</b><span>Gold-foil setting, in the old way</span></div><div><b>Meena</b><span>Enamel colour, finished by hand <span class="tbd">to confirm</span></span></div></div></div></div></section>
 
  <section class="duo2"><a class="pane" href="#/shop/necklaces"><img src="${im('e74')}" alt="" loading="lazy"><div class="lab"><p class="caps" style="color:var(--goldl)">Bridal &amp; heirloom</p><h3>The <em>bridal</em> edit</h3><span class="btn lt">Shop necklace sets</span></div></a><a class="pane" href="#/shop/earrings"><img src="${im('e91')}" alt="" loading="lazy"><div class="lab"><p class="caps" style="color:var(--goldl)">Earrings</p><h3>Frame the <em>face</em></h3><span class="btn lt">Shop earrings</span></div></a></section>
 
@@ -135,30 +122,7 @@ function home(){document.title='Zaaina Jewelss | Polki Jewellery, Chhatarpur';
  <section class="visit"><div class="wrap vgrid"><div><p class="caps gold">Find us</p><h2>Regency One, <em>Chhatarpur</em></h2><p class="sub">Regency One, Chhatarpur, New Delhi</p><a class="btn ghost" style="margin-top:20px" href="https://maps.app.goo.gl/RuQDy7uvz8kYzVe27" target="_blank" rel="noopener">Get directions</a></div><iframe class="map" title="Map to Zaaina Jewelss" loading="lazy" src="https://www.google.com/maps?q=Regency+One+Chhatarpur+New+Delhi&output=embed"></iframe></div></section>
 
  <section class="igsec"><div class="stitle" style="margin:80px 0 30px"><p class="caps gold">Follow along</p><h2><a href="https://www.instagram.com/zaainajewelss/" target="_blank" rel="noopener">@zaainajewelss</a></h2></div><div class="igrow">${['m_green','m_haar','m_95','e8','e5','e88'].map(k=>`<a href="https://www.instagram.com/zaainajewelss/" target="_blank" rel="noopener" aria-label="Instagram"><img src="${im(k)}" alt="" loading="lazy"></a>`).join('')}</div></section>`;
- bindAppt();initScrub();vids()}
-
-function initScrub(){const sec=$('#scrub');if(!sec)return;const cv=$('#cv'),ctx=cv.getContext('2d'),N=95,FW=1280,FH=720;
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const fr=new Array(N),src=i=>'media/g1/f'+String(i+1).padStart(3,'0')+'.webp';
- let cur=0,target=0,lastDrawn=-1,raf=0,run=true,cw=0,ch=0;
- const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);cw=cv.width=Math.round(r.width*d);ch=cv.height=Math.round(r.height*d);lastDrawn=-1};
- const draw=im=>{ctx.fillStyle='#03150f';ctx.fillRect(0,0,cw,ch);if(innerWidth<860){const k=cw/(FW*.5),w=FW*k,h=FH*k;let x=cw/2-.69*w;x=Math.min(0,Math.max(cw-w,x));const y=(ch-h)/2-ch*.07;ctx.drawImage(im,x,y,w,h);const f=h*.24;let g=ctx.createLinearGradient(0,y,0,y+f);g.addColorStop(0,'rgba(3,21,15,1)');g.addColorStop(1,'rgba(3,21,15,0)');ctx.fillStyle=g;ctx.fillRect(0,y-1,cw,f+1);g=ctx.createLinearGradient(0,y+h-f,0,y+h);g.addColorStop(0,'rgba(3,21,15,0)');g.addColorStop(1,'rgba(3,21,15,1)');ctx.fillStyle=g;ctx.fillRect(0,y+h-f,cw,f+1)}else{const k=Math.max(cw/FW,ch/FH),w=FW*k,h=FH*k;ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h)}};
- const load=i=>{if(fr[i])return;const im=new Image();im.decoding='async';im.onload=()=>{if(i===0||Math.abs(i-Math.round(cur*(N-1)))<2)lastDrawn=-1};im.src=src(i);fr[i]=im};
- load(0);for(let i=1;i<N;i++)setTimeout(()=>load(i),i*16);
- const paint=f=>{let k=Math.max(0,Math.min(N-1,Math.round(f)));let j=k;while(j>0&&!(fr[j]&&fr[j].complete&&fr[j].naturalWidth))j--;const im=fr[j];if(im&&im.complete&&im.naturalWidth&&j!==lastDrawn){draw(im);lastDrawn=j}};
- size();addEventListener('resize',size);
- const beats=[...sec.querySelectorAll('.beat')],steps=[...sec.querySelectorAll('#steps span')],cue=$('#cue');
- const T=[0,.11,.36,.6,.82];let lastB=-1;
- const setB=p=>{let b=0;for(let i=0;i<T.length;i++)if(p>=T[i])b=i;if(b===lastB)return;lastB=b;beats.forEach((e,i)=>e.classList.toggle('on',i===b));steps.forEach((e,i)=>e.classList.toggle('on',i+1<=b))};
- const tick=()=>{if(!run)return;const r=sec.getBoundingClientRect(),h=sec.offsetHeight-innerHeight;let p=h>0?Math.max(0,Math.min(1,-r.top/h)):1;if(still)p=1;target=p;cur+=(target-cur)*(still?1:.16);if(Math.abs(target-cur)<.0004)cur=target;
-  paint(Math.max(0,Math.min(1,cur/.86))*(N-1));setB(cur);
-  steps.forEach((s,i)=>{const a=T[i+1],b=i+2<T.length?T[i+2]:1;s.style.setProperty('--fill',Math.max(0,Math.min(1,(cur-a)/(b-a))).toFixed(3))});
-  if(cue)cue.style.opacity=cur>.03?0:1;
-  raf=requestAnimationFrame(tick)};
- if(still){sec.classList.add('static');const l=new Image();l.onload=()=>draw(l);l.src=src(N-1);beats.forEach((e,i)=>e.classList.toggle('on',i===4));return}
- raf=requestAnimationFrame(tick);
- {const pp=new URLSearchParams(location.search).get('p');if(pp)setTimeout(()=>{cur=target=+pp;window.scrollTo(0,(sec.offsetHeight-innerHeight)*+pp)},60)}
- window.__scrubOff=()=>{run=false;cancelAnimationFrame(raf);removeEventListener('resize',size)}}
+ bindAppt()}
 
 function vids(){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});$$('video[data-autoplay]').forEach(v=>vio.observe(v));
  const hv=$('#heroVid');if(hv){if(innerWidth<760){hv.poster='media/hero_m.jpg';hv.src='media/hero_m.mp4';hv.previousElementSibling.src='media/hero_m.jpg'}if(still)hv.pause()}
